@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Pradeep Kottaiswamy — IAM & Security Analyst</title>
+  <title>Pradeep Kottaiswamy — Systems Administrator</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #080c14;
@@ -762,7 +762,52 @@
       .skills-grid, .certs-grid { grid-template-columns: 1fr; }
       .about-stats { grid-template-columns: 1fr 1fr; }
     }
-  </style>
+  
+  /* Dark teal theme */
+  :root{--bg:#070b10;--surface:#0b1118;--card:#0f171f;--border:#1c2b35;--accent:#2dd4bf;--accent2:#5eead4;--accent3:#99f6e4;--text:#d5e2e8;--muted:#8ea3ae;--heading:#f2fbfa}
+  body{font-family:'Instrument Sans',sans-serif}
+  body::before,.hero-bg .orb{display:none}
+  .hero-greeting,.section-title,.stat-number,.nav-logo,.job-title,.skill-group-title,.cert-name,.edu-degree,.hobbies-title{font-family:'Bricolage Grotesque',sans-serif!important}
+  nav{background:rgba(7,11,16,.85)}
+  #hero{background:radial-gradient(ellipse 60% 55% at 50% 40%,rgba(45,212,191,.16),transparent 70%),var(--bg)}
+  .hero-greeting,.hero-greeting .line2{background:none;color:var(--heading);-webkit-text-fill-color:var(--heading)}
+  .hero-greeting .line2{color:var(--accent);-webkit-text-fill-color:var(--accent);text-shadow:0 0 32px rgba(45,212,191,.45)}
+  .btn-primary{background:var(--accent);color:#04201c;box-shadow:0 0 28px rgba(45,212,191,.35)}
+  .stat-card,.skill-group,.cert-card,.edu-card,.contact-link,.hobby-pill{background:var(--card);border-color:var(--border);transition:border-color .25s,box-shadow .25s,transform .25s}
+  .stat-card:hover,.skill-group:hover,.cert-card:hover,.edu-card:hover,.contact-link:hover{border-color:rgba(45,212,191,.6);box-shadow:0 0 30px rgba(45,212,191,.14);transform:translateY(-3px)}
+  .skill-tag{background:rgba(45,212,191,.08);border-color:rgba(45,212,191,.22);color:#b9f3ea}
+  .timeline-dot{box-shadow:0 0 14px var(--accent)}
+
+  #hero{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:3.5rem;text-align:left}
+  #hero .hero-content{flex:1 1 360px;max-width:600px;text-align:left;position:relative;z-index:1}
+  #hero .hero-sub{margin-left:0}
+  #hero .hero-cta{justify-content:flex-start}
+  #hero .hero-greeting{font-size:clamp(2.4rem,4.6vw,4rem);line-height:1.08}
+  #net{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+  .console{flex:0 1 440px;width:100%;min-width:0;position:relative;z-index:1;text-align:left;background:rgba(11,17,24,.85);border:1px solid rgba(45,212,191,.35);border-radius:16px;box-shadow:0 0 70px rgba(45,212,191,.2);font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow:hidden}
+  .con-bar{display:flex;gap:6px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--border);color:var(--muted)}
+  .con-bar i{width:10px;height:10px;border-radius:50%;background:#1f3a40}
+  .con-bar span{margin-left:8px}
+  .console svg{display:block;width:100%;height:70px}
+  .pulse{fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:600;animation:draw 3.5s linear infinite}
+  @keyframes draw{from{stroke-dashoffset:600}to{stroke-dashoffset:-600}}
+  #log{list-style:none;margin:0;padding:8px 18px 18px}
+  #log li{padding:7px 0;border-top:1px dashed var(--border);animation:in .5s both}
+  #log li:nth-child(2){animation-delay:.6s}#log li:nth-child(3){animation-delay:1.2s}#log li:nth-child(4){animation-delay:1.8s}#log li:nth-child(5){animation-delay:2.4s}#log li:nth-child(6){animation-delay:3s}
+  @keyframes in{from{opacity:0;transform:translateX(-10px)}}
+  #log b{display:inline-block;min-width:84px;color:var(--accent)}
+  #log b.warn{color:#fbbf24}#log b.ok{color:#4ade80}
+  @media(prefers-reduced-motion:reduce){.pulse,#log li{animation:none}}
+  #hero .hero-greeting{font-size:clamp(2.1rem,3.8vw,3.2rem)}
+  #hero .hero-greeting .line2{display:block}
+  .hero-scroll{display:none}
+  @media(prefers-reduced-motion:no-preference){
+    .hero-sub .w{display:inline-block;animation:word .5s both}
+    @keyframes word{from{opacity:0;transform:translateY(10px);filter:blur(4px)}}
+    #hero .hero-greeting .line2{background:linear-gradient(100deg,#2dd4bf 40%,#fff 50%,#2dd4bf 60%) 100% 0/250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;animation:shine 1.6s .3s 2 both}
+    @keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
+  }
+</style>
 </head>
 <body>
 
@@ -782,6 +827,7 @@
   <!-- HERO -->
   <section id="hero">
     <div class="hero-bg">
+      <canvas id="net" aria-hidden="true"></canvas>
       <div class="orb orb-1"></div>
       <div class="orb orb-2"></div>
       <div class="orb orb-3"></div>
@@ -793,16 +839,28 @@
       </div>
       <h1 class="hero-greeting">
         Hey, I'm Pradeep.<br>
-        <span class="line2">I keep identities safe</span><br>
-        and systems running.
+        <span class="line2">I keep systems running</span>
+        and access secure.
       </h1>
       <p class="hero-sub">
-        An IAM & Security Analyst who lives at the intersection of trust, access, and resilience. I make sure the right people get in — and the wrong ones don't.
+        A Systems Administrator working across Linux and Windows, monitoring and 24x7 production operations. I triage alerts, lead critical incidents and find the root cause.
       </p>
       <div class="hero-cta">
         <a href="#experience" class="btn-primary">View My Work</a>
         <a href="#contact" class="btn-ghost">Get In Touch</a>
       </div>
+    </div>
+    <div class="console" aria-label="Illustrative incident workflow">
+      <div class="con-bar"><i></i><i></i><i></i><span>incident-response (demo)</span></div>
+      <svg viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path class="pulse" d="M0 40H60L75 36L90 40H120L132 8L146 55L158 30L172 40H230L242 34L255 40H300"/></svg>
+      <ol id="log">
+        <li><b class="warn">ALERT</b> Zabbix: high latency detected</li>
+        <li><b>TRIAGE</b> Check logs, resources, scheduled jobs</li>
+        <li><b>TRACE</b> New Relic APM + NRQL</li>
+        <li><b>LEAD</b> Bring in app and infra teams</li>
+        <li><b class="ok">RESOLVED</b> Service restored</li>
+        <li><b class="ok">RCA</b> Document fix and prevent repeat</li>
+      </ol>
     </div>
     <div class="hero-scroll">
       <span>Scroll</span>
@@ -816,14 +874,14 @@
       <div class="about-grid">
         <div class="about-text reveal">
           <p class="section-label">About Me</p>
-          <h2 class="section-title">Security isn't a product — it's a mindset.</h2>
+          <h2 class="section-title">Find the cause, not just the fix.</h2>
           <div class="section-line"></div>
-          <p>I'm Pradeep, an IAM & IT Operations Analyst based in Bengaluru with <strong>3+ years</strong> of hands-on experience building secure, compliant, and resilient identity ecosystems. My work revolves around making access management seamless for users — while being ironclad from a security standpoint.</p>
-          <p>From onboarding a new hire's first login to hunting down a suspicious access anomaly at 3 AM, I thrive in the 24×7 world of security operations. I believe good security is invisible to the people it protects, and my goal is to keep it that way.</p>
-          <p>When I'm not deep in Active Directory or chasing JSOX audit trails, I'm either on a cricket pitch, planning my next travel adventure, or binge-watching a new series.</p>
+          <p>I'm Pradeep, a systems operations professional in Bengaluru with <strong>nearly 4 years</strong> of IT experience in Linux/Unix and Windows Server administration, infrastructure monitoring and 24x7 production support.</p>
+          <p>I triage, troubleshoot and escalate alerts, lead critical incidents and perform root cause analysis using Zabbix, New Relic APM and log analysis, backed by experience in ServiceNow, Jira, access management and server patching.</p>
+          <p>When I'm not deep in server logs and dashboards, I'm either on a cricket pitch, planning my next travel adventure, or binge-watching a new series.</p>
           <div class="about-stats">
             <div class="stat-card">
-              <div class="stat-number">3+</div>
+              <div class="stat-number">~4</div>
               <div class="stat-label">Years Experience</div>
             </div>
             <div class="stat-card">
@@ -831,8 +889,8 @@
               <div class="stat-label">CSAT Rating</div>
             </div>
             <div class="stat-card">
-              <div class="stat-number">900+</div>
-              <div class="stat-label">AD Accounts Managed</div>
+              <div class="stat-number">50+</div>
+              <div class="stat-label">Servers Administered</div>
             </div>
             <div class="stat-card">
               <div class="stat-number">99.9%</div>
@@ -852,7 +910,7 @@
             </div>
           </div>
           <div>
-            <p class="hobbies-title">Currently Pursuing 📚</p>
+            <p class="hobbies-title">Latest Degree 📚</p>
             <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.4rem;">
               <div style="font-size:0.9rem;color:var(--muted);margin-bottom:0.3rem;">MCA — Jain University</div>
               <div style="font-family:'Syne',sans-serif;font-weight:700;color:var(--heading);margin-bottom:0.5rem;">Master of Computer Applications</div>
@@ -876,76 +934,73 @@
       <div class="section-line reveal"></div>
       <div class="skills-grid">
         <div class="skill-group reveal">
-          <div class="skill-group-icon">🔐</div>
-          <div class="skill-group-title">Identity & Access Management</div>
+          <div class="skill-group-icon">🖥️</div>
+          <div class="skill-group-title">Operating Systems</div>
           <div class="skill-tags">
-            <span class="skill-tag">Active Directory</span>
-            <span class="skill-tag">Okta</span>
-            <span class="skill-tag">LDAP</span>
-            <span class="skill-tag">RBAC</span>
-            <span class="skill-tag">SSO</span>
-            <span class="skill-tag">MFA</span>
-            <span class="skill-tag">SAML</span>
-            <span class="skill-tag">JML Lifecycle</span>
-            <span class="skill-tag">Conditional Access</span>
-            <span class="skill-tag">Least Privilege</span>
+            <span class="skill-tag">Linux / Unix</span>
+            <span class="skill-tag">Windows Server</span>
+            <span class="skill-tag">Server Administration</span>
+            <span class="skill-tag">PowerShell</span>
+            <span class="skill-tag">Server Patching</span>
+            <span class="skill-tag">System Health Checks</span>
           </div>
         </div>
         <div class="skill-group reveal">
           <div class="skill-group-icon">📡</div>
-          <div class="skill-group-title">Security Monitoring</div>
+          <div class="skill-group-title">Monitoring & Alerting</div>
           <div class="skill-tags">
-            <span class="skill-tag">Splunk (SIEM)</span>
-            <span class="skill-tag">New Relic</span>
             <span class="skill-tag">Zabbix</span>
+            <span class="skill-tag">New Relic APM</span>
+            <span class="skill-tag">NRQL</span>
+            <span class="skill-tag">Splunk Observability</span>
             <span class="skill-tag">BigPanda</span>
             <span class="skill-tag">AWS CloudWatch</span>
-            <span class="skill-tag">Incident Triage</span>
             <span class="skill-tag">Log Analysis</span>
+          </div>
+        </div>
+        <div class="skill-group reveal">
+          <div class="skill-group-icon">🚨</div>
+          <div class="skill-group-title">Production Operations</div>
+          <div class="skill-tags">
+            <span class="skill-tag">24x7 Production Support</span>
+            <span class="skill-tag">Alert Triage</span>
+            <span class="skill-tag">Escalation</span>
+            <span class="skill-tag">Incident Management</span>
+            <span class="skill-tag">Problem Management</span>
+            <span class="skill-tag">Change Management</span>
             <span class="skill-tag">Root Cause Analysis</span>
+            <span class="skill-tag">Priority Incident Management</span>
+            <span class="skill-tag">SLA Management</span>
           </div>
         </div>
         <div class="skill-group reveal">
-          <div class="skill-group-icon">📋</div>
-          <div class="skill-group-title">Compliance & Audit</div>
+          <div class="skill-group-icon">🔐</div>
+          <div class="skill-group-title">Access & Security</div>
           <div class="skill-tags">
-            <span class="skill-tag">SOX Compliance</span>
-            <span class="skill-tag">JSOX Compliance</span>
-            <span class="skill-tag">Access Remediation</span>
-            <span class="skill-tag">IT Controls</span>
-            <span class="skill-tag">Audit Documentation</span>
-          </div>
-        </div>
-        <div class="skill-group reveal">
-          <div class="skill-group-icon">⚙️</div>
-          <div class="skill-group-title">Scripting & Automation</div>
-          <div class="skill-tags">
-            <span class="skill-tag">PowerShell</span>
-            <span class="skill-tag">Bash</span>
-            <span class="skill-tag">Postman API</span>
-          </div>
-        </div>
-        <div class="skill-group reveal">
-          <div class="skill-group-icon">🖥️</div>
-          <div class="skill-group-title">Systems & Platforms</div>
-          <div class="skill-tags">
-            <span class="skill-tag">Linux / Unix</span>
-            <span class="skill-tag">Windows Server</span>
+            <span class="skill-tag">User Provisioning</span>
+            <span class="skill-tag">Deprovisioning</span>
+            <span class="skill-tag">Permissions</span>
+            <span class="skill-tag">IAM</span>
+            <span class="skill-tag">Active Directory</span>
+            <span class="skill-tag">Okta</span>
             <span class="skill-tag">Salesforce CRM</span>
-            <span class="skill-tag">Google Workspace</span>
-            <span class="skill-tag">Microsoft Office</span>
+            <span class="skill-tag">LDAP</span>
+            <span class="skill-tag">SSO</span>
+            <span class="skill-tag">JSOX</span>
           </div>
         </div>
         <div class="skill-group reveal">
           <div class="skill-group-icon">🗂️</div>
-          <div class="skill-group-title">ITSM & Documentation</div>
+          <div class="skill-group-title">Tools & Documentation</div>
           <div class="skill-tags">
-            <span class="skill-tag">ServiceNow ITSM</span>
+            <span class="skill-tag">ServiceNow</span>
             <span class="skill-tag">Jira</span>
             <span class="skill-tag">Confluence</span>
-            <span class="skill-tag">SOP Creation</span>
-            <span class="skill-tag">SLA Management</span>
-            <span class="skill-tag">Security Matrices</span>
+            <span class="skill-tag">Postman</span>
+            <span class="skill-tag">ITIL</span>
+            <span class="skill-tag">SOPs</span>
+            <span class="skill-tag">Knowledge Base Articles</span>
+            <span class="skill-tag">Stakeholder Management</span>
           </div>
         </div>
       </div>
@@ -967,13 +1022,17 @@
           </div>
           <div class="job-company">News Corp India · Bengaluru, India</div>
           <ul class="job-bullets">
-            <li>Provided advanced L2 IAM and security operations support for Active Directory in a 24×7 environment, proactively monitoring alerts and ensuring compliant identity services.</li>
-            <li>Managed end-to-end JML Lifecycle (Joiner/Mover/Leaver) including provisioning and de-provisioning across Okta and Active Directory for enterprise apps like Salesforce CRM, Adpoint, and Methode/CHP.</li>
-            <li>Administered MFA, Conditional Access policies, and Enterprise Application assignments; enforced least-privilege and RBAC policies across all user accounts.</li>
-            <li>Processed high-volume access provisioning and deactivation requests via ServiceNow ITSM within agreed SLAs with complete audit-ready documentation.</li>
-            <li>Identified and escalated suspicious access activity and security incidents with detailed diagnostics, supporting incident response and investigations.</li>
-            <li>Maintained SOPs, KB articles, and access documentation; collected evidence for SOX audit compliance and supported access remediation activities.</li>
-            <li>Collaborated with HR, IT, and Security teams across global time zones — maintaining a consistent <strong style="color:var(--accent)">95% CSAT rating</strong>.</li>
+            <li>Monitor, triage and resolve or escalate alerts for 5+ business-critical applications in a 24x7 production environment.</li>
+            <li>Track application and infrastructure health in Zabbix, reviewing system logs, server resources and scheduled jobs.</li>
+            <li>Lead critical production incidents, coordinating application, infrastructure and cross-functional teams to restore service.</li>
+            <li>Perform root cause analysis with New Relic APM, NRQL and Zabbix, and implement preventive improvements.</li>
+            <li>Patch Linux and Windows servers, maintaining <strong style="color:var(--accent)">100% compliance</strong> with security policies.</li>
+            <li>Resolve ServiceNow and Jira incidents and requests within SLA, maintaining a <strong style="color:var(--accent)">95% CSAT score</strong>.</li>
+            <li>Escalate to senior team members or vendors per established procedures and keep users informed.</li>
+            <li>Support application deployments, release testing and operational validation.</li>
+            <li>Investigate application, access, permission and data issues, and diagnose HTTP errors, timeouts and latency through API testing in Postman.</li>
+            <li>Write SOPs, troubleshooting guides and knowledge base articles, and report monthly on alert trends, ticket volume and resolution times.</li>
+            <li>Manage incident, problem and change records following ITIL practices.</li>
           </ul>
         </div>
         <div class="timeline-item reveal">
@@ -984,11 +1043,10 @@
           </div>
           <div class="job-company">DXC Technology · Bengaluru, India</div>
           <ul class="job-bullets">
-            <li>Provided comprehensive L1 security operations and IAM support — managing provisioning, de-provisioning, and access modifications for over 900 Active Directory and Linux/Unix accounts.</li>
-            <li>Executed JML access lifecycle processes across Active Directory and Linux/Unix environments in alignment with RBAC and least-privilege policies.</li>
-            <li>Administered 50+ Linux/Unix and Windows servers, achieving <strong style="color:var(--accent)">99.9% uptime</strong> and reducing system downtime by 30% through proactive patching and vulnerability remediation.</li>
-            <li>Supported JSOX compliance initiatives via internal security audits, IT controls documentation, and timely remediation of access findings.</li>
-            <li>Maintained audit-ready records within the ServiceNow ITSM ticketing system and updated security matrices accordingly.</li>
+            <li>Administered 50+ Linux/Unix and Windows servers, achieving <strong style="color:var(--accent)">99.9% uptime</strong> and reducing downtime by 30%.</li>
+            <li>Handled user additions, removals and permission changes in Active Directory and Linux.</li>
+            <li>Followed access-control policies when granting, changing and revoking user access.</li>
+            <li>Supported JSOX compliance through internal controls, audits and remediation documentation.</li>
           </ul>
         </div>
       </div>
@@ -1063,8 +1121,8 @@
       <div class="section-line reveal"></div>
       <div class="contact-wrapper">
         <div class="contact-text reveal">
-          <p>Whether you have an opportunity, a question, or just want to talk security — my inbox is always open. I'm currently open to new roles and collaborations.</p>
-          <p>I respond within 24 hours. Let's build something secure together.</p>
+          <p>Whether you have an opportunity, a question, or just want to talk systems — my inbox is always open. I'm currently open to new roles and collaborations.</p>
+          <p>I respond within 24 hours. Let's keep things running together.</p>
           <div class="contact-links">
             <a href="mailto:pradeeppradeep93472@gmail.com" class="contact-link">
               <span class="contact-link-icon">📧</span>
@@ -1124,14 +1182,14 @@
 
   <!-- FOOTER -->
   <footer>
-    <p>© 2025 <span>Pradeep Kottaiswamy</span>. Crafted with ☕ and curiosity.</p>
+    <p>© 2026 <span>Pradeep Kottaiswamy</span>. Crafted with ☕ and curiosity.</p>
     <p>Bengaluru, India</p>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <script>
     // Init EmailJS
-    emailjs.init('WSnzozEz8__lcRAB4'); // Public Key
+    window.emailjs && emailjs.init('WSnzozEz8__lcRAB4'); // Public Key
 
     // Scroll reveal
     const observer = new IntersectionObserver((entries) => {
@@ -1185,7 +1243,7 @@
         msgBox.style.display = 'block';
         msgBox.style.background = 'rgba(6,182,212,0.1)';
         msgBox.style.border = '1px solid rgba(6,182,212,0.3)';
-        msgBox.style.color = '#67e8f9';
+        msgBox.style.color = '#5eead4';
         msgBox.textContent = '✅ Message sent successfully! I\'ll get back to you soon.';
 
         // Clear fields
@@ -1211,5 +1269,14 @@
       }
     }
   </script>
+<script>
+(()=>{const c=document.getElementById('net'),x=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;let w,h,p=[];
+function size(){w=c.width=c.offsetWidth;h=c.height=c.offsetHeight;p=Array.from({length:Math.min(70,w/18|0)},()=>({x:Math.random()*w,y:Math.random()*h,u:Math.random()*.4-.2,v:Math.random()*.4-.2}))}
+function draw(){x.clearRect(0,0,w,h);x.fillStyle='#2dd4bf';p.forEach((a,i)=>{a.x+=a.u;a.y+=a.v;if(a.x<0||a.x>w)a.u*=-1;if(a.y<0||a.y>h)a.v*=-1;x.fillRect(a.x,a.y,2,2);for(let j=i+1;j<p.length;j++){const b=p[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<120){x.strokeStyle=`rgba(45,212,191,${.3*(1-d/120)})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}});if(!still)requestAnimationFrame(draw)}
+addEventListener('resize',()=>{size();if(still)draw()});size();draw()})();
+</script>
+<script>
+(()=>{const e=document.querySelector('.hero-sub');e.innerHTML=e.textContent.trim().split(/\s+/).map((w,i)=>`<span class="w" style="animation-delay:${.5+i*.06}s">${w}</span>`).join(' ')})();
+</script>
 </body>
 </html>
